@@ -2,14 +2,14 @@ import 'dart:convert';
 
 import 'package:flutter/cupertino.dart';
 import 'package:http/http.dart' as http;
-import 'package:http/http.dart';
-
 class Api {
+  //get
   Future<dynamic> get({required String url ,  String? token}) async {
     Map<String, String> headers = {
       'Accept': 'application/json'
     };
     if (token != null) {
+      //without this . the request send 401
       headers.addAll({
         'Authorization': 'Bearer $token',
       });
@@ -24,6 +24,7 @@ class Api {
     }
   }
 
+//post
   Future<dynamic> post({
     required String url,
     @required dynamic body,
@@ -42,6 +43,7 @@ class Api {
       headers: headers,
     );
     if (response.statusCode == 200) {
+      print(response.body);
       return jsonDecode(response.body);
     } else {
       throw Exception(
@@ -49,6 +51,7 @@ class Api {
       );
     }
   }
+  //put
   Future<dynamic> put({
     required String url,
     @required dynamic body,
@@ -66,9 +69,11 @@ class Api {
       body: body,
       headers: headers,
     );
-    if (response.statusCode == 200) {
+    if (response.statusCode == 200 || response.statusCode==201) {
+      print(response.body);
       return jsonDecode(response.body);
-    } else {
+    }
+    else {
       throw Exception(
         'there is a problem with status Code ${response.statusCode}  with body ${response.body }',
       );

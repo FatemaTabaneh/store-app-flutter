@@ -3,12 +3,14 @@ import 'package:flutter/material.dart';
 class text_field extends StatelessWidget {
   final String? text;
   Function(String)? onchange;
-  text_field({this.text,this.onchange});
+  TextInputType? input;
+  text_field({this.text,this.onchange,this.input});
   @override
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 10),
       child: TextField(
+        keyboardType: input,
         onChanged: onchange,
         decoration: InputDecoration(
             hintText: '$text',

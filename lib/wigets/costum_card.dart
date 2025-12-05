@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:store_app/models/products_model.dart';
-import 'package:store_app/screens/screenPage.dart';
+import 'package:store_app/screens/showProduct.dart';
 import 'package:store_app/screens/updateProduct.dart';
 
 class CostumCard extends StatefulWidget {
@@ -14,11 +14,12 @@ class _CostumCardState extends State<CostumCard> {
   bool isSumbit = false;
   @override
   Widget build(BuildContext context) {
+
     return Padding(
       padding: const EdgeInsets.only(top:10),
-      child: GestureDetector(
+      child: InkWell(
         onTap: (){
-          Navigator.pushNamed(context, PageSpace.id);
+          Navigator.pushNamed(context, Showproduct.id,arguments:widget.productsModel);
         },
         child: Stack(
           clipBehavior: Clip.none,

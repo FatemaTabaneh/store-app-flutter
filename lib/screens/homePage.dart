@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:store_app/models/products_model.dart';
+import 'package:store_app/screens/favoritePage.dart';
 import 'package:store_app/screens/shopping_card.dart';
 import 'package:store_app/wigets/costum_card.dart';
 
@@ -11,7 +12,6 @@ class HomePage extends StatefulWidget {
   @override
   State<HomePage> createState() => _HomePageState();
 }
-
 class _HomePageState extends State<HomePage> {
   @override
   Widget build(BuildContext context) {
@@ -36,13 +36,12 @@ class _HomePageState extends State<HomePage> {
         ],
       ),
       body: Padding(
-        padding: const EdgeInsets.only(left: 10,right: 10,top: 40),
-        child:
-        FutureBuilder<List<ProductsModel>>(
+        padding: const EdgeInsets.only(left: 10, right: 10, top: 40),
+        child: FutureBuilder<List<ProductsModel>>(
           future: GetAllProducts().getAllProducts(),
-          builder: (context,snapshot){
+          builder: (context, snapshot) {
             if (snapshot.hasData) {
-              List<ProductsModel> products=snapshot.data!;
+              List<ProductsModel> products = snapshot.data!;
               return GridView.builder(
                 itemCount: products.length,
                 clipBehavior: Clip.none,
@@ -53,28 +52,31 @@ class _HomePageState extends State<HomePage> {
                   mainAxisSpacing: 100,
                 ),
                 itemBuilder: (context, index) {
-                  return CostumCard(productsModel:products[index],);
+                  return CostumCard(productsModel: products[index]);
                 },
               );
-            }
-           else{
+            } else {
               return Center(child: CircularProgressIndicator());
             }
           },
-        )
+        ),
       ),
       bottomNavigationBar: BottomAppBar(
         height: 60,
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            IconButton(onPressed: (){}, icon:Icon(Icons.home)),
-            IconButton(onPressed: (){}, icon: Icon(Icons.favorite,color: Colors.red,)),
-            IconButton(onPressed: (){}, icon: Icon(Icons.shopping_cart)),
-            IconButton(onPressed: (){}, icon: Icon(Icons.person))
+            IconButton(onPressed: () {}, icon: Icon(Icons.home)),
+            IconButton(
+              onPressed: () {
+                Navigator.pushNamed(context, Favoritepage.id);
+              },
+              icon: Icon(Icons.favorite, color: Colors.red),
+            ),
+            IconButton(onPressed: () {}, icon: Icon(Icons.shopping_cart)),
+            IconButton(onPressed: () {}, icon: Icon(Icons.person)),
           ],
         ),
-
       ),
     );
   }
